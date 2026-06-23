@@ -1,0 +1,209 @@
+/* ==========================================================================
+   1. VARIABLES DE ENTORNO Y PALETA DE COLORES
+   ========================================================================== */
+:root {
+    /* Degradado base con temática espacial/nocturna */
+    --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    
+    /* Efecto cristal (Glassmorphism) */
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #38bdf8;          /* Celeste agua */
+    --primary-hover: #0ea5e9;
+    --danger: #f43f5e;           /* Rosa/Rojo para errores */
+    
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   2. RESETS Y ESTILOS GLOBALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--gradient-bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   3. BUSCADOR PRINCIPAL (HEADER)
+   ========================================================================== */
+.search-header {
+    text-align: center;
+}
+
+.search-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-form input {
+    flex: 1;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    outline: none;
+    backdrop-filter: blur(8px);
+    transition: var(--transition);
+}
+
+.search-form input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.btn-search {
+    background-color: var(--primary);
+    color: #0f172a;
+    border: none;
+    font-weight: 600;
+    padding: 0 1.2rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-search:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   4. TARJETA PRINCIPAL DEL CLIMA (GLASSMORPHISM)
+   ========================================================================== */
+.weather-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.weather-main h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.temp-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.8rem 0;
+}
+
+.temp-container img {
+    width: 64px;
+    height: 64px;
+}
+
+#temperature {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+#weather-description {
+    color: var(--text-muted);
+    font-size: 1rem;
+    text-transform: capitalize;
+    margin-bottom: 2rem;
+}
+
+/* Rejilla de Detalles Inferiores */
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.detail-value {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. COMPONENTES DE ESTADO (LOADER Y ERROR)
+   ========================================================================== */
+.error-card {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #fda4af;
+}
+
+.error-icon { font-size: 1.2rem; }
+
+/* Animación del Spinner de Carga */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    margin: 2rem auto;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Clase Utilitaria para Ocultar Componentes */
+.hidden {
+    display: none !important;
+}

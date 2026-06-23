@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherApp Pro — Pronóstico Inteligente</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="search-header">
+            <h1>☁️ WeatherApp Pro</h1>
+            <form id="search-form" class="search-form">
+                <!-- Conectamos el input con el datalist usando el atributo list -->
+                <input type="text" id="search-input" list="cities-presets" placeholder="Ej: Santo Domingo, Madrid, Tokyo..." required autocomplete="off">
+
+                <!-- Este es el contenedor oculto de sugerencias rápidas que el navegador filtra solo -->
+                <datalist id="cities-presets">
+                    <option value="Santo Domingo">
+                    <option value="Santiago de los Caballeros">
+                    <option value="San Cristóbal">
+                    <option value="Madrid">
+                    <option value="Barcelona">
+                    <option value="Miami">
+                    <option value="New York">
+                    <option value="Buenos Aires">
+                    <option value="Bogotá">
+                    <option value="Ciudad de México">
+                    <option value="Santiago de Chile">
+                    <option value="Lima">
+                    <option value="Tokyo">
+                    <option value="Paris">
+                    <option value="London">
+                </datalist>
+
+                <button type="submit" class="btn-search">Buscar</button>
+            </form>
+        </header>
+
+        <div id="loading-spinner" class="spinner hidden"></div>
+
+        <div id="error-card" class="error-card hidden">
+            <span class="error-icon">⚠️</span>
+            <p id="error-message">No se pudo encontrar la ciudad. Intenta de nuevo.</p>
+        </div>
+
+        <main id="weather-card" class="weather-card hidden">
+            <div class="weather-main">
+                <h2 id="city-name">Santo Domingo, DO</h2>
+                <div class="temp-container">
+                    <img id="weather-icon" src="" alt="Icono del clima">
+                    <span id="temperature">28°C</span>
+                </div>
+                <p id="weather-description">Cielo parcialmente nublado</p>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">💧 Humedad</span>
+                    <span class="detail-value" id="humidity">80%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">💨 Viento</span>
+                    <span class="detail-value" id="wind-speed">15 km/h</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">🌡️ Sensación</span>
+                    <span class="detail-value" id="feels-like">31°C</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/weather.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
